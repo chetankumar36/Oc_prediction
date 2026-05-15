@@ -11,3 +11,4 @@ spec:
       port: 8501
       targetPort: 8501
       nodePort: 30000 # You can choose any available port from 30000 to 32767
+.
