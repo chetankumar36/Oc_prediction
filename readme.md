@@ -2,26 +2,6 @@
 
 <img src="./assets/lottie.gif" width="600" height="400" alt="GIF Demo">
 
-![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
-![Jupyter Notebook](https://img.shields.io/badge/Jupyter_Notebook-Enabled-orange.svg)
-![Streamlit](https://img.shields.io/badge/Streamlit-Enabled-red.svg)
-![Lottie Files](https://img.shields.io/badge/Lottie_Files-Enabled-brightgreen.svg)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-Enabled-blue.svg)
-![OpenCV2](https://img.shields.io/badge/OpenCV2-Enabled-green.svg)
-![Numpy](https://img.shields.io/badge/Numpy-Enabled-yellow.svg)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange.svg)
-![OpenCV-Python-Headless](https://img.shields.io/badge/OpenCV--Python--Headless-Enabled-blue.svg)
-![Pillow](https://img.shields.io/badge/Pillow-Enabled-purple.svg)
-![Streamlit-Option-Menu](https://img.shields.io/badge/Streamlit--Option--Menu-Enabled-red.svg)
-![Pandas](https://img.shields.io/badge/Pandas-Enabled-darkblue.svg)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Enabled-lightblue.svg)
-![Streamlit-Lottie](https://img.shields.io/badge/Streamlit--Lottie-Enabled-pink.svg)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Enabled-green.svg)
-![Graphviz](https://img.shields.io/badge/Graphviz-v0.20.3-lightgray.svg)
-![Pydot](https://img.shields.io/badge/Pydot-Enabled-blue.svg)
-![Gdown](https://img.shields.io/badge/Gdown-5.2.0-orange.svg)
-![LibGL1](https://img.shields.io/badge/LibGL1-Enabled-darkgreen.svg)
-![GitHub](https://img.shields.io/badge/GitHub-Enabled-black.svg)
 
 ## Overview
 
@@ -209,140 +189,9 @@ The project has been deployed on **Streamlit Cloud** to make the oral cancer det
 
 Streamlit Cloud provides a seamless way to host applications, ensuring that users can easily interact with the model and visualize results.
 
-#### Live App!
 
-check the live app[here](https://oral-cancer-detection-app.streamlit.app/)
 
-### 2. Deployment Using Docker
 
-In addition to Streamlit Cloud, we also utilized **Docker** for deployment. The Docker deployment process involved:
-
-- **Creating a Dockerfile**: We created a Dockerfile that contains the instructions for building the Docker image, including the application's dependencies and configurations. Here is a sample Dockerfile:
-
-```dockerfile
-     # Use the official Python image from the Docker Hub
-FROM python:3.8-slim
-
-# Set the working directory
-WORKDIR /app
-
-# Copy the requirements.txt file into the container
-COPY requirements.txt .
-
-# Install the required Python packages
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy the rest of the application code into the container
-COPY . .
-
-# Specify the command to run the Streamlit app
-CMD ["streamlit", "run", "your_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
-```
-
-### Building Docker Images and Pushing to Docker Hub
-
-To build the Docker image and push it to Docker Hub, follow these steps:
-
-1. **Build the Docker Image**: Run the following command in your terminal, ensuring you are in the directory containing your `Dockerfile`:
-
-```bash
-docker build -t jagadesh086/my_streamlit_app:latest .
-```
-
-2. ### Pushing to Docker Hub
-
-After creating the Docker image for the application, we pushed it to **Docker Hub** to enable easy access and deployment from anywhere. The steps to push the image are as follows:
-
-1. **Login to Docker Hub**:
-   ```bash
-   docker login
-   ```
-2. **Push the Image**:
-   ```bash
-   docker push jagadesh086/my_streamlit_app:latest
-   ```
-
-### 3. Deployment Using Kubernetes
-
-For deploying the application in a more scalable environment, we utilized **Kubernetes**. We created two files, `deployment.yaml` and `service.yaml`, which defined how our Docker images should be deployed and accessed.
-
-#### Deployment Configuration
-
-Here’s the configuration for `deployment.yaml`:
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: streamlit-app
-  labels:
-    app: streamlit
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: streamlit
-  template:
-    metadata:
-      labels:
-        app: streamlit
-    spec:
-      containers:
-        - name: streamlit-app
-          image: jagadesh086/my_streamlit_app:latest
-          ports:
-            - containerPort: 8501
-```
-
-### Service Configuration
-
-In order to expose our Streamlit application to the outside world, we defined a Kubernetes **Service**. This allows users to access the application via a specific port on the cluster.
-
-Here’s the configuration for `service.yaml`:
-
-```yaml
-apiVersion: v1
-kind: Service
-metadata:
-  name: streamlit-service
-spec:
-  type: NodePort
-  selector:
-    app: streamlit
-  ports:
-    - protocol: TCP
-      port: 8501
-      targetPort: 8501
-      nodePort: 30000 # You can choose any available port from 30000 to 32767
-```
-
-### Minikube Commands
-
-To run your application locally using Minikube, follow these steps:
-
-1. **Start Minikube**: Use the following command to start your Minikube cluster:
-
-   ```bash
-   minikube start
-
-   ```
-
-2. **Deploy the Application**:Apply your Kubernetes deployment and service configuration files:
-
-   ```bash
-   kubectl apply -f deployment.yaml
-   kubectl apply -f service.yaml
-
-   ```
-
-3. **Get Service Url**: Retrieve the URL to access your Streamlit application:
-   ```bash
-   kubectl get streamlit-service --url
-   ```
-
-### Results
-
-The following table summarizes the performance of various deep learning models used for oral cancer detection based on accuracy and probability metrics:
 
 ![Model Performance Comparison](./assets/diff2.png)
 
@@ -400,8 +249,8 @@ pip install -r requirements.txt
 Clone the repository to your local machine.
 
 ```bash
-git clone https://github.com/jagadeshchilla/oral_cancer_detection
-cd oral_cancer_detection
+git clone https://github.com/chetankumarnk36/Oc_prediction
+
 
 ```
 
@@ -410,53 +259,13 @@ cd oral_cancer_detection
 Launch the Streamlit app locally using the following command:
 
 ```bash
+cd oral_cancer_detection
 streamlit run app.py
 ```
 
 This will start the application, which you can access in your browser at http://localhost:8501.
 
-### 4.Docker Deployment (optional)
 
-You can also run the application using Docker for a more containerized solution.
-
-### Steps to deploy using Docker:
-
-1. **Pull the Docker Image**  
-   First, pull the pre-built image from Docker Hub:
-
-   ```bash
-   docker pull jagadesh086/my_streamlit_app:latest
-   ```
-
-2. **Run the Docker Container**
-   ```bash
-   docker run -p 8501:8501 jagadesh086/my_streamlit_app:latest
-   ```
-   Access the app in your browser at http://localhost:8501.
-
-### Minikube Commands
-
-If you prefer to deploy the application using Kubernetes, follow these steps:
-
-1. **Start Minikube**: Use the following command to start your Minikube cluster:
-
-   ```bash
-   minikube start
-
-   ```
-
-2. **Deploy the Application**:Apply your Kubernetes deployment and service configuration files:
-
-   ```bash
-   kubectl apply -f deployment.yaml
-   kubectl apply -f service.yaml
-
-   ```
-
-3. **Get Service Url**: Retrieve the URL to access your Streamlit application:
-   ```bash
-   kubectl get streamlit-service --url
-   ```
 
 ## Future Works
 
@@ -516,11 +325,6 @@ By addressing these areas, we hope to make our solution more robust, accessible,
 7. **Streamlit Documentation**  
    Official documentation for Streamlit, which was used to build the interactive UI: [Streamlit Docs](https://docs.streamlit.io)
 
-8. **Docker Documentation**  
-   Information on how to build and run containers for our project using Docker: [Docker Docs](https://docs.docker.com)
-
-9. **Kubernetes Documentation**  
-   Official Kubernetes documentation for container orchestration: [Kubernetes Docs](https://kubernetes.io/docs/)
 
 10. **TensorFlow Documentation**  
     Reference for TensorFlow, used in model training: [TensorFlow](https://www.tensorflow.org)
@@ -528,11 +332,7 @@ By addressing these areas, we hope to make our solution more robust, accessible,
 11. **Scikit-Learn Documentation**  
     Documentation for Scikit-Learn, used for various ML-related tasks in this project: [Scikit-Learn Docs](https://scikit-learn.org/stable/)
 
-## 🚀 Live App Demo
 
-You can explore the live version of our Oral Cancer Detection project by visiting the following link:
-
-[Live Streamlit App](https://oral-cancer-detection-app.streamlit.app/)🌐
 
 ### How to Use:
 
